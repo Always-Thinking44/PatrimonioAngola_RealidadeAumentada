@@ -164,6 +164,8 @@ MonoBehaviour:
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: 46bc1392eed33034ba2f1c07c634ca9b, type: 3}
   musicaFundo: {fileID: 0}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &24922262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,6 +904,8 @@ MonoBehaviour:
   rotacaoInicial: {x: -90, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: 8faf30ec2b6edac4eb06f6d7353b5cb5, type: 3}
   musicaFundo: {fileID: 8300000, guid: 13a8a589dd1bb7849b613e0dcf6cd9cc, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &266832349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1097,6 +1101,8 @@ MonoBehaviour:
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: 2cff4193f967dd54abb20d037e6152b7, type: 3}
   musicaFundo: {fileID: 8300000, guid: f6fce791449e2ad46a99245c4f8c9a42, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &358330035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2644,6 +2650,8 @@ MonoBehaviour:
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: ebffb3800f1df974a8f32433e26bc325, type: 3}
   musicaFundo: {fileID: 8300000, guid: 13a8a589dd1bb7849b613e0dcf6cd9cc, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &716941872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5720,6 +5728,8 @@ MonoBehaviour:
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: 197325a9c53846942bae8a38a861d669, type: 3}
   musicaFundo: {fileID: 8300000, guid: 13a8a589dd1bb7849b613e0dcf6cd9cc, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &1386659003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7303,6 +7313,8 @@ MonoBehaviour:
   rotacaoInicial: {x: -96.16, y: -4.2479, z: 0}
   narracao: {fileID: 8300000, guid: 333186bd58511e447a97c771eb8635c4, type: 3}
   musicaFundo: {fileID: 8300000, guid: 13a8a589dd1bb7849b613e0dcf6cd9cc, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &1846509501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7583,6 +7595,8 @@ MonoBehaviour:
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: ce36e20a78631114583c99bc2d99f6ec, type: 3}
   musicaFundo: {fileID: 8300000, guid: b748dced898a59b4eaf7678601b4d3b3, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &1961132888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7695,6 +7709,8 @@ MonoBehaviour:
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: ce36e20a78631114583c99bc2d99f6ec, type: 3}
   musicaFundo: {fileID: 8300000, guid: b748dced898a59b4eaf7678601b4d3b3, type: 3}
+  velocidadeGiro: 1
+  escalaModelo: 1
 --- !u!114 &1961132892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7907,6 +7923,221 @@ MonoBehaviour:
   mCastedBehaviour: {fileID: 2072391115}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
+--- !u!1 &2110000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2110000003}
+  - component: {fileID: 2110000002}
+  - component: {fileID: 2110000001}
+  - component: {fileID: 2110000004}
+  m_Layer: 0
+  m_Name: ImageTarget_serraLeba
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2110000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5d24ce8bc3c08b4b8787bbb1edd8128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonumentTarget
+  nome: Serra da Leba
+  descricao: "\nA Serra da Leba \xE9 uma forma\xE7\xE3o montanhosa localizada entre
+    as prov\xEDncias da Hu\xEDla e do Namibe, conhecida pela sua impressionante estrada
+    em curvas acentuadas, considerada uma das mais belas paisagens de Angola. A estrada
+    atravessa a montanha atrav\xE9s de v\xE1rias curvas em zigue-zague, constituindo
+    uma importante liga\xE7\xE3o rodovi\xE1ria entre Lubango e Mo\xE7\xE2medes. A
+    serra atinge aproximadamente 1.800 metros de altitude e \xE9 um dos principais
+    cart\xF5es-postais tur\xEDsticos do pa\xEDs."
+  data: "Estrada constru\xEDda na d\xE9cada de 1970"
+  localizacao: "Namibe / Hu\xEDla"
+  modeloPrefab: {fileID: -8916771868646691739, guid: 8152b2e3a0e52f0489f2f38316a535cb, type: 3}
+  rotacaoInicial: {x: 10, y: 0, z: 0}
+  narracao: {fileID: 0}
+  musicaFundo: {fileID: 0}
+  velocidadeGiro: 0.6
+  escalaModelo: 1
+--- !u!114 &2110000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: serra_da_leba_vuforia_target
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ProjectoMonumentosAngolateste.xml
+  mAspectRatio: 1.333333
+  mImageTargetType: 0
+  mWidth: 1
+  mHeight: 1.333333
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 0
+  mPreview: {fileID: 2110000004}
+--- !u!4 &2110000003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2110000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 2110000002}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: serra_da_leba_vuforia_target
+  mDatasetName: Vuforia/ProjectoMonumentosAngolateste.xml
+  mCastedBehaviour: {fileID: 2110000002}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
+--- !u!1 &2120000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2120000003}
+  - component: {fileID: 2120000002}
+  - component: {fileID: 2120000001}
+  - component: {fileID: 2120000004}
+  m_Layer: 0
+  m_Name: ImageTarget_monumentoHuambo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2120000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5d24ce8bc3c08b4b8787bbb1edd8128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonumentTarget
+  nome: "Pra\xE7a Agostinho Neto"
+  descricao: "\nA Pra\xE7a Doutor Ant\xF3nio Agostinho Neto \xE9 um importante espa\xE7o
+    hist\xF3rico, cultural e de conviv\xEAncia. No seu centro encontra-se um monumento
+    em bronze de Ant\xF3nio Agostinho Neto, primeiro Presidente de Angola, em homenagem
+    ao seu papel na luta pela independ\xEAncia nacional. A pra\xE7a foi  inicialmente
+    denominada Pra\xE7a Doutor Manuel de Arriaga. Ap\xF3s a Independ\xEAncia Nacional,
+    passou a chamar-se Largo 11 de Novembro e, em 2006, recebeu a atual designa\xE7\xE3o."
+  data: "Constru\xEDda entre 1935 e 1940"
+  localizacao: Centro do Huambo
+  modeloPrefab: {fileID: 8771091787928289351, guid: 6b623b3e135e12a409419505e5567b0f, type: 3}
+  rotacaoInicial: {x: 0, y: 0, z: 0}
+  narracao: {fileID: 0}
+  musicaFundo: {fileID: 0}
+  velocidadeGiro: 0.6
+  escalaModelo: 1.35
+--- !u!114 &2120000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: monumentohuambo_vuforia_target
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ProjectoMonumentosAngolateste.xml
+  mAspectRatio: 1.333333
+  mImageTargetType: 0
+  mWidth: 1
+  mHeight: 1.333333
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 0
+  mPreview: {fileID: 2120000004}
+--- !u!4 &2120000003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2120000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 2120000002}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: monumentohuambo_vuforia_target
+  mDatasetName: Vuforia/ProjectoMonumentosAngolateste.xml
+  mCastedBehaviour: {fileID: 2120000002}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
 --- !u!1 &2130385954
 GameObject:
   m_ObjectHideFlags: 0
@@ -8061,210 +8292,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2130385954}
   m_CullTransparentMesh: 1
---- !u!1 &2110000000
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2110000003}
-  - component: {fileID: 2110000002}
-  - component: {fileID: 2110000001}
-  - component: {fileID: 2110000004}
-  m_Layer: 0
-  m_Name: ImageTarget_serraLeba
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2110000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5d24ce8bc3c08b4b8787bbb1edd8128, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MonumentTarget
-  nome: Serra da Leba
-  descricao: "\nA Serra da Leba \xE9 uma cordilheira do sul de Angola, perto de Lubango. A estrada que sobe a serra atinge mais de 1.800 m e \xE9 famosa pelas curvas apertadas e pelos miradouros sobre o vale. \xC9 um dos percursos mais bonitos do pa\xEDs."
-  data: Cordilheira e passo de montanha
-  localizacao: "Namibe / Hu\xEDla, Angola"
-  modeloPrefab: {fileID: -8916771868646691739, guid: 8152b2e3a0e52f0489f2f38316a535cb, type: 3}
-  rotacaoInicial: {x: 12, y: 180, z: 0}
-  narracao: {fileID: 0}
-  musicaFundo: {fileID: 0}
-  velocidadeGiro: 0.6
-  escalaModelo: 1
---- !u!114 &2110000002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
-  PreviewVisible: 1
-  RuntimeOcclusion: 0
-  RuntimeCollider: 0
-  mTrackableName: serra_da_leba_vuforia_target
-  mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ProjectoMonumentosAngolateste.xml
-  mAspectRatio: 1.333333
-  mImageTargetType: 0
-  mWidth: 1
-  mHeight: 1.333333
-  mRuntimeTexture: {fileID: 0}
-  mMotionHint: 1
-  mTrackingOptimization: 0
-  mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 2110000004}
---- !u!4 &2110000003
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110000000}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2110000004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
-  mObserverBehaviour: {fileID: 2110000002}
-  mHiddenRoot: {fileID: 0}
-  mTargetName: serra_da_leba_vuforia_target
-  mDatasetName: Vuforia/ProjectoMonumentosAngolateste.xml
-  mCastedBehaviour: {fileID: 2110000002}
-  mMeshFilter: {fileID: 0}
-  mMeshRenderer: {fileID: 0}
---- !u!1 &2120000000
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2120000003}
-  - component: {fileID: 2120000002}
-  - component: {fileID: 2120000001}
-  - component: {fileID: 2120000004}
-  m_Layer: 0
-  m_Name: ImageTarget_monumentoHuambo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2120000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5d24ce8bc3c08b4b8787bbb1edd8128, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MonumentTarget
-  nome: Monumento Huambo
-  descricao: "\nO Monumento do Huambo est\xE1 situado na cidade do Huambo, no planalto central de Angola. Ergue-se como ponto de refer\xEAncia da cidade e representa a mem\xF3ria e a identidade da regi\xE3o central do pa\xEDs."
-  data: Monumento comemorativo
-  localizacao: Cidade do Huambo, Angola
-  modeloPrefab: {fileID: 8771091787928289351, guid: 6b623b3e135e12a409419505e5567b0f, type: 3}
-  rotacaoInicial: {x: 0, y: 0, z: 0}
-  narracao: {fileID: 0}
-  musicaFundo: {fileID: 0}
-  velocidadeGiro: 0.6
-  escalaModelo: 1.35
---- !u!114 &2120000002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
-  PreviewVisible: 1
-  RuntimeOcclusion: 0
-  RuntimeCollider: 0
-  mTrackableName: monumentohuambo_vuforia_target
-  mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ProjectoMonumentosAngolateste.xml
-  mAspectRatio: 1.333333
-  mImageTargetType: 0
-  mWidth: 1
-  mHeight: 1.333333
-  mRuntimeTexture: {fileID: 0}
-  mMotionHint: 1
-  mTrackingOptimization: 0
-  mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 2120000004}
---- !u!4 &2120000003
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120000000}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2120000004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120000000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
-  mObserverBehaviour: {fileID: 2120000002}
-  mHiddenRoot: {fileID: 0}
-  mTargetName: monumentohuambo_vuforia_target
-  mDatasetName: Vuforia/ProjectoMonumentosAngolateste.xml
-  mCastedBehaviour: {fileID: 2120000002}
-  mMeshFilter: {fileID: 0}
-  mMeshRenderer: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
