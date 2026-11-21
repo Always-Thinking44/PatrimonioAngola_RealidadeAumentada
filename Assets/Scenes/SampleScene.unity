@@ -8097,7 +8097,7 @@ MonoBehaviour:
   data: Cordilheira e passo de montanha
   localizacao: "Namibe / Hu\xEDla, Angola"
   modeloPrefab: {fileID: -8916771868646691739, guid: 8152b2e3a0e52f0489f2f38316a535cb, type: 3}
-  rotacaoInicial: {x: 12, y: 0, z: 0}
+  rotacaoInicial: {x: 12, y: 180, z: 0}
   narracao: {fileID: 0}
   musicaFundo: {fileID: 0}
   velocidadeGiro: 0.6
