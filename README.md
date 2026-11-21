@@ -89,6 +89,8 @@ Se a província só tiver um monumento, as setas ficam desativadas.
 | Zaire | Mbanza Kongo |
 | Lunda Norte · Lunda Sul · Moxico | O Pensador · Mwana Pwo |
 | Huambo · Bié | Monte Luvili |
+| Huambo | Monumento Huambo |
+| Huíla · Namibe | Serra da Leba |
 
 ---
 
@@ -226,6 +228,8 @@ Todos os alvos estão em `Assets/StreamingAssets/Vuforia/ProjectoMonumentosAngol
 | `montanha_luvili_vuforia_target` | Monte Luvili |
 | `pensador` | O Pensador |
 | `mwana` | Mwana Pwo |
+| `serra_da_leba_vuforia_target` | Serra da Leba |
+| `monumentohuambo_vuforia_target` | Monumento Huambo |
 
 Cada `ImageTarget_*` na cena tem `mTrackableName` igual ao nome acima e dimensões a condizer com
 o tamanho declarado no XML.

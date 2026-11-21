@@ -34,8 +34,10 @@ public class AngolaUI : MonoBehaviour
         { "Lunda Norte", new[] { "O Pensador", "Mwana Pwo" } },
         { "Lunda Sul",   new[] { "O Pensador", "Mwana Pwo" } },
         { "Moxico",      new[] { "O Pensador", "Mwana Pwo" } },
-        { "Huambo",      new[] { "Monte Luvili" } },
+        { "Huambo",      new[] { "Monte Luvili", "Monumento Huambo" } },
         { "Bie",         new[] { "Monte Luvili" } },
+        { "Huila",       new[] { "Serra da Leba" } },
+        { "Namibe",      new[] { "Serra da Leba" } },
     };
 
     // ---- UI ----
