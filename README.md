@@ -244,7 +244,8 @@ o tamanho declarado no XML.
    - `descricao`, `data`, `localizacao`;
    - `modeloPrefab` — o `.glb` importado;
    - `rotacaoInicial` — se o modelo aparecer deitado/virado;
-   - `narracao` / `musicaFundo`.
+   - `narracao` / `musicaFundo`;
+   - `velocidadeGiro` / `escalaModelo` — ajustes opcionais (1 = igual aos outros).
 4. **Associa à província** em `Assets/Scripts/AngolaUI.cs`:
 
 ```csharp

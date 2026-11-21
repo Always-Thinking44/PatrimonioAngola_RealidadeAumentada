@@ -18,6 +18,12 @@ public class MonumentTarget : MonoBehaviour
     public AudioClip narracao;
     public AudioClip musicaFundo;
 
+    [Header("Ajustes de visualização")]
+    [Tooltip("Multiplicador da velocidade de rotação (1 = igual aos outros monumentos)")]
+    public float velocidadeGiro = 1f;
+    [Tooltip("Multiplicador do tamanho alvo do modelo (1 = tamanho padrão)")]
+    public float escalaModelo = 1f;
+
     ObserverBehaviour observer;
 
     void Awake()

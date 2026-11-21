@@ -52,7 +52,10 @@ public class MonumentUI : MonoBehaviour
     {
         // Roda o próprio modelo no eixo Y (a câmara de preview fica parada)
         if (modeloAtual != null)
-            modeloAtual.transform.RotateAround(palco.position, Vector3.up, velocidade * direcao * Time.deltaTime);
+        {
+            float velocidadeAtual = velocidade * (atual != null ? atual.velocidadeGiro : 1f);
+            modeloAtual.transform.RotateAround(palco.position, Vector3.up, velocidadeAtual * direcao * Time.deltaTime);
+        }
     }
 
     public void Mostrar(MonumentTarget t)
@@ -66,7 +69,7 @@ public class MonumentUI : MonoBehaviour
         localTexto.text = t.localizacao;
         painel.SetActive(true);
 
-        CriarModelo(t.modeloPrefab, t.rotacaoInicial);
+        CriarModelo(t);
         IniciarAudio(t);
     }
 
@@ -119,17 +122,17 @@ public class MonumentUI : MonoBehaviour
 
     // ---- Internos ----
 
-    void CriarModelo(GameObject prefab, Vector3 rotacao)
+    void CriarModelo(MonumentTarget t)
     {
         if (modeloAtual != null) Destroy(modeloAtual);
         direcao = 1;
         fatorEscala = 1f;
         escalaBase = Vector3.zero;
-        if (prefab == null) return;
+        if (t.modeloPrefab == null) return;
 
-        modeloAtual = Instantiate(prefab, palco);
+        modeloAtual = Instantiate(t.modeloPrefab, palco);
         modeloAtual.transform.localPosition = Vector3.zero;
-        modeloAtual.transform.localRotation = Quaternion.Euler(rotacao);
+        modeloAtual.transform.localRotation = Quaternion.Euler(t.rotacaoInicial);
         modeloAtual.transform.localScale = Vector3.one;
         DefinirLayer(modeloAtual, LayerMask.NameToLayer(nomeLayer));
 
@@ -139,7 +142,8 @@ public class MonumentUI : MonoBehaviour
 
         Bounds b = CalcularBounds(rends);
         float maior = Mathf.Max(b.size.x, b.size.y, b.size.z);
-        if (maior > 0f) modeloAtual.transform.localScale *= tamanhoAlvo / maior;
+        float alvo = tamanhoAlvo * t.escalaModelo;
+        if (maior > 0f) modeloAtual.transform.localScale *= alvo / maior;
 
         b = CalcularBounds(rends);
         modeloAtual.transform.position += palco.position - b.center;
