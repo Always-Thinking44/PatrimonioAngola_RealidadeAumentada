@@ -163,7 +163,7 @@ MonoBehaviour:
   modeloPrefab: {fileID: 8771091787928289351, guid: f676e97e8d7704c4db86689bb1357ba8, type: 3}
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: 46bc1392eed33034ba2f1c07c634ca9b, type: 3}
-  musicaFundo: {fileID: 0}
+  musicaFundo: {fileID: 8300000, guid: 334d9729695dc344cad900956b20bd82, type: 3}
   velocidadeGiro: 1
   escalaModelo: 1
 --- !u!114 &24922262
@@ -3234,6 +3234,7 @@ GameObject:
   - component: {fileID: 824698283}
   - component: {fileID: 824698286}
   - component: {fileID: 824698285}
+  - component: {fileID: 824698287}
   m_Layer: 0
   m_Name: Moldura
   m_TagString: Untagged
@@ -3276,7 +3277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3300,6 +3301,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 824698282}
   m_CullTransparentMesh: 1
+--- !u!114 &824698287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824698282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec4e5a9f6c80c7449a43fe4b9bbea4a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToqueMonumento
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -3500,6 +3513,158 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 873362525}
   m_CullTransparentMesh: 1
+--- !u!1 &907219009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 907219013}
+  - component: {fileID: 907219012}
+  - component: {fileID: 907219010}
+  - component: {fileID: 907219011}
+  m_Layer: 0
+  m_Name: TituloFoco
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &907219010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907219009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "T\xEDtulo"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 1619733971}
+  m_fontSharedMaterials:
+  - {fileID: 1619733971}
+  m_fontMaterial: {fileID: 1619733971}
+  m_fontMaterials:
+  - {fileID: 1619733971}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.96, g: 0.76, b: 0.1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 0.86, b: 0.45, a: 1}
+    topRight: {r: 1, g: 0.86, b: 0.45, a: 1}
+    bottomLeft: {r: 0.93, g: 0.62, b: 0.15, a: 1}
+    bottomRight: {r: 0.93, g: 0.62, b: 0.15, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 64
+  m_fontSizeBase: 64
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 36
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 1
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!225 &907219011
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907219009}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!222 &907219012
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907219009}
+  m_CullTransparentMesh: 1
+--- !u!224 &907219013
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907219009}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1976638546}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -8}
+  m_SizeDelta: {x: 0, y: 100}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &942435749
 GameObject:
   m_ObjectHideFlags: 0
@@ -4804,12 +4969,14 @@ MonoBehaviour:
   esconder:
   - {fileID: 873362526}
   - {fileID: 1100622806}
+  tituloFoco: {fileID: 907219010}
   icone: {fileID: 802480573}
   spriteExpandir: {fileID: 21300000, guid: e3dedee1a9aaf0a4dbbac69c37f8ef5c, type: 3}
   spriteRecolher: {fileID: 21300000, guid: 566ded38f1b2e1341a9c4e9a91dd3338, type: 3}
   xMinFoco: 0.2
   xMaxFoco: 0.8
-  tamanhoMolduraFoco: 840
+  tamanhoMolduraFoco: 800
+  descerMolduraFoco: 40
   duracao: 0.35
 --- !u!114 &1266996408
 MonoBehaviour:
@@ -5727,7 +5894,7 @@ MonoBehaviour:
   modeloPrefab: {fileID: 8771091787928289351, guid: 92f4098ac5884bd4cb124ee06afdf615, type: 3}
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: 197325a9c53846942bae8a38a861d669, type: 3}
-  musicaFundo: {fileID: 8300000, guid: 13a8a589dd1bb7849b613e0dcf6cd9cc, type: 3}
+  musicaFundo: {fileID: 8300000, guid: c36a99bc2dc2af04ab0faed9a4bdbc2d, type: 3}
   velocidadeGiro: 1
   escalaModelo: 1
 --- !u!114 &1386659003
@@ -7708,7 +7875,7 @@ MonoBehaviour:
   modeloPrefab: {fileID: 4814140183114437194, guid: 90276512aa0d7c141a9c1b966efd8398, type: 3}
   rotacaoInicial: {x: 0, y: 0, z: 0}
   narracao: {fileID: 8300000, guid: ce36e20a78631114583c99bc2d99f6ec, type: 3}
-  musicaFundo: {fileID: 8300000, guid: b748dced898a59b4eaf7678601b4d3b3, type: 3}
+  musicaFundo: {fileID: 8300000, guid: b3a99318aa4f5604d9d9020d3d4954c5, type: 3}
   velocidadeGiro: 1
   escalaModelo: 1
 --- !u!114 &1961132892
@@ -7764,6 +7931,7 @@ RectTransform:
   - {fileID: 1672656081}
   - {fileID: 510000002}
   - {fileID: 510000012}
+  - {fileID: 907219013}
   m_Father: {fileID: 969456859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.54, y: 0.06}
@@ -7815,7 +7983,7 @@ MonoBehaviour:
   rotacaoInicial: {x: 90, y: 180, z: 0}
   tamanhoAlvo: 3.2
   velocidadeGiro: 20
-  narracao: {fileID: 8300000, guid: f1656962eeb59a44c8f6ae94770cf8e7, type: 3}
+  narracao: {fileID: 8300000, guid: 139ee001573a5794d9bc2fe8b609b6ec, type: 3}
   musicaFundo: {fileID: 8300000, guid: 8e5f591340dc80e4f81d5102cf65e675, type: 3}
   esconderAoPerderTarget: 1
 --- !u!114 &2072391114
@@ -7966,8 +8134,8 @@ MonoBehaviour:
   localizacao: "Namibe / Hu\xEDla"
   modeloPrefab: {fileID: -8916771868646691739, guid: 8152b2e3a0e52f0489f2f38316a535cb, type: 3}
   rotacaoInicial: {x: 10, y: 0, z: 0}
-  narracao: {fileID: 0}
-  musicaFundo: {fileID: 0}
+  narracao: {fileID: 8300000, guid: dba8bde3804e04349b052457022f2ec0, type: 3}
+  musicaFundo: {fileID: 8300000, guid: 334d9729695dc344cad900956b20bd82, type: 3}
   velocidadeGiro: 0.6
   escalaModelo: 1
 --- !u!114 &2110000002
@@ -8073,10 +8241,10 @@ MonoBehaviour:
   localizacao: Centro do Huambo
   modeloPrefab: {fileID: 8771091787928289351, guid: 6b623b3e135e12a409419505e5567b0f, type: 3}
   rotacaoInicial: {x: 0, y: 0, z: 0}
-  narracao: {fileID: 0}
-  musicaFundo: {fileID: 0}
+  narracao: {fileID: 8300000, guid: 5664b1196f0b34840a665b2acbe9c1ab, type: 3}
+  musicaFundo: {fileID: 8300000, guid: 334d9729695dc344cad900956b20bd82, type: 3}
   velocidadeGiro: 0.6
-  escalaModelo: 1.35
+  escalaModelo: 1.5
 --- !u!114 &2120000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
