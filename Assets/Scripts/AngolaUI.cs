@@ -16,6 +16,14 @@ public class AngolaUI : MonoBehaviour
     public float distanciaCamera = 4.6f;
     public float campoVisao = 45f;
 
+    [Header("Animação do mapa (vaivém inclinado)")]
+    [Tooltip("Inclinação do mapa para trás, em graus (como um mapa em cima de uma mesa).")]
+    public float inclinacao = 0f;
+    [Tooltip("Quantos graus balança para cada lado.")]
+    public float amplitudeVaivem = 20f;
+    [Tooltip("Segundos que demora um vaivém completo.")]
+    public float periodoVaivem = 8f;
+
     [Header("Estilo (mesmo visual dos monumentos)")]
     public Texture2D texturaPano;       // faixa lateral samacaca
     public Sprite spriteFundoPainel;    // rectângulo arredondado (preenchido)
@@ -81,6 +89,7 @@ public class AngolaUI : MonoBehaviour
     AudioSource fundo;
     AudioSource voz;
     bool girando = true;
+    float faseVaivem;
     bool pausado;
     bool mapaAtivo;
     bool aNavegarMonumento;
@@ -126,8 +135,11 @@ public class AngolaUI : MonoBehaviour
     void Update()
     {
         // Gira o mapa sobre o seu próprio eixo normal
-        if (raizMapa != null && girando && !aNavegarMonumento && painel != null && painel.activeSelf && atual != null)
-            raizMapa.transform.Rotate(Vector3.up, atual.velocidadeGiro * Time.deltaTime, Space.Self);
+        if (raizMapa != null && atual != null && painel != null && painel.activeSelf && !aNavegarMonumento)
+        {
+            if (girando) faseVaivem += Time.deltaTime;
+            AplicarVaivem();
+        }
 
         // Se o painel dos monumentos for fechado (X), volta ao mapa
         if (aNavegarMonumento && MonumentUI.Instance != null &&
@@ -368,7 +380,7 @@ public class AngolaUI : MonoBehaviour
 
     void AtualizarRotuloGiro()
     {
-        if (rotuloGiro != null) rotuloGiro.text = girando ? "Parar giro" : "Continuar giro";
+        if (rotuloGiro != null) rotuloGiro.text = girando ? "Parar movimento" : "Retomar movimento";
     }
 
     void AtualizarRotuloAudio()
@@ -379,6 +391,17 @@ public class AngolaUI : MonoBehaviour
 
     // ---- Mapa 3D ----
 
+    // Mapa inclinado para trás que balança devagar à volta do eixo vertical (o norte fica sempre para cima)
+    void AplicarVaivem()
+    {
+        if (raizMapa == null || atual == null) return;
+        float ang = amplitudeVaivem * Mathf.Sin(2f * Mathf.PI * faseVaivem / Mathf.Max(0.1f, periodoVaivem));
+        raizMapa.transform.localRotation =
+            Quaternion.Euler(inclinacao, 0f, 0f) *
+            Quaternion.Euler(0f, ang, 0f) *
+            Quaternion.Euler(atual.rotacaoInicial);
+    }
+
     void CriarMapa(AngolaTarget t)
     {
         if (raizMapa != null) Destroy(raizMapa);
@@ -388,7 +411,8 @@ public class AngolaUI : MonoBehaviour
         raizMapa = new GameObject("Mapa Angola (Pivô)");
         raizMapa.transform.SetParent(palcoMapa, false);
         raizMapa.transform.localPosition = Vector3.zero;
-        raizMapa.transform.localRotation = Quaternion.Euler(t.rotacaoInicial);
+        faseVaivem = 0f;
+        AplicarVaivem();
 
         if (t.modeloPrefab == null)
         {
@@ -551,13 +575,13 @@ public class AngolaUI : MonoBehaviour
 
         // Botões do painel
         TMP_Text rotulo;
-        Button btnGiro = CriarBotao(conteudo.transform, "BtnGiro", "Parar giro", 26, out rotuloGiro);
+        Button btnGiro = CriarBotao(conteudo.transform, "BtnGiro", "Parar movimento", 26, out rotuloGiro);
         var rtGiro = btnGiro.GetComponent<RectTransform>();
         rtGiro.anchorMin = new Vector2(0f, 0f);
         rtGiro.anchorMax = new Vector2(0f, 0f);
         rtGiro.pivot = new Vector2(0f, 0f);
         rtGiro.anchoredPosition = new Vector2(0f, 20f);
-        rtGiro.sizeDelta = new Vector2(250f, 70f);
+        rtGiro.sizeDelta = new Vector2(300f, 70f);
         btnGiro.onClick.AddListener(AlternarGiro);
 
         Button btnAudio = CriarBotao(conteudo.transform, "BtnAudio", "II", 26, out rotuloAudio);
@@ -565,7 +589,7 @@ public class AngolaUI : MonoBehaviour
         rtAudio.anchorMin = new Vector2(0f, 0f);
         rtAudio.anchorMax = new Vector2(0f, 0f);
         rtAudio.pivot = new Vector2(0f, 0f);
-        rtAudio.anchoredPosition = new Vector2(270f, 20f);
+        rtAudio.anchoredPosition = new Vector2(320f, 20f);
         rtAudio.sizeDelta = new Vector2(70f, 70f);
         btnAudio.onClick.AddListener(AlternarAudio);
         iconeAudioImg = UsarIcone(btnAudio, rotuloAudio, iconePausa);
