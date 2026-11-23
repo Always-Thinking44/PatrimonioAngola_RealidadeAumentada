@@ -72,6 +72,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+# Backups manuais de scripts
+*.bak
+*.bak[0-9]*
+
 # Cache local e backups de cena
 /.utmp/
 /[Aa]ssets/_Recovery/0 (1).unity
