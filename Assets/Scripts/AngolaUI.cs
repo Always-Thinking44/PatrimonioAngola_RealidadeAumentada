@@ -16,6 +16,18 @@ public class AngolaUI : MonoBehaviour
     public float distanciaCamera = 4.6f;
     public float campoVisao = 45f;
 
+    [Header("Estilo (mesmo visual dos monumentos)")]
+    public Texture2D texturaPano;       // faixa lateral samacaca
+    public Sprite spriteFundoPainel;    // rectângulo arredondado (preenchido)
+    public Sprite spriteBordaPainel;    // contorno arredondado
+    public Sprite spriteBrilho;         // halo de luz atrás do mapa
+    public Sprite iconeFechar;
+    public Sprite iconePausa;
+    public Sprite iconePlay;
+
+    static readonly Color Amarelo = new Color(0.96f, 0.76f, 0.10f, 1f);
+    static readonly Color FundoBotao = new Color(0.13f, 0.13f, 0.13f, 0.92f);
+
     const string DicaPadrao = "Toque numa província com monumento para abrir os monumentos dessa província.";
 
     const string DescricaoPadrao =
@@ -34,7 +46,7 @@ public class AngolaUI : MonoBehaviour
         { "Lunda Norte", new[] { "O Pensador", "Mwana Pwo" } },
         { "Lunda Sul",   new[] { "O Pensador", "Mwana Pwo" } },
         { "Moxico",      new[] { "O Pensador", "Mwana Pwo" } },
-        { "Huambo",      new[] { "Monte Luvili", "Monumento Huambo" } },
+        { "Huambo",      new[] { "Monte Luvili", "Praça Agostinho Neto" } },
         { "Bie",         new[] { "Monte Luvili" } },
         { "Huila",       new[] { "Serra da Leba" } },
         { "Namibe",      new[] { "Serra da Leba" } },
@@ -47,6 +59,7 @@ public class AngolaUI : MonoBehaviour
     TMP_Text dica;
     TMP_Text rotuloGiro;
     TMP_Text rotuloAudio;
+    Image iconeAudioImg;
     RawImage mapaView;
     TMP_FontAsset fonte;
 
@@ -360,7 +373,8 @@ public class AngolaUI : MonoBehaviour
 
     void AtualizarRotuloAudio()
     {
-        if (rotuloAudio != null) rotuloAudio.text = pausado ? ">" : "II";
+        if (iconeAudioImg != null) iconeAudioImg.sprite = pausado ? iconePlay : iconePausa;
+        else if (rotuloAudio != null) rotuloAudio.text = pausado ? ">" : "II";
     }
 
     // ---- Mapa 3D ----
@@ -450,18 +464,53 @@ public class AngolaUI : MonoBehaviour
 
         painel = CriarUI("PainelAngola", transform);
         var fundoPainel = painel.AddComponent<Image>();
-        fundoPainel.color = new Color(0.04f, 0.05f, 0.08f, 0.96f);
+        fundoPainel.color = new Color(0.04f, 0.04f, 0.04f, 0.96f);
         Esticar(painel.GetComponent<RectTransform>());
+
+        // Faixa lateral com o pano samacaca
+        if (texturaPano != null)
+        {
+            var acento = CriarUI("Acento", painel.transform);
+            var raw = acento.AddComponent<RawImage>();
+            raw.texture = texturaPano;
+            raw.uvRect = new Rect(0f, 0.8f, 1f, 3.2f);
+            raw.raycastTarget = false;
+            var rtA = acento.GetComponent<RectTransform>();
+            rtA.anchorMin = new Vector2(0f, 0f);
+            rtA.anchorMax = new Vector2(0f, 1f);
+            rtA.pivot = new Vector2(0f, 0.5f);
+            rtA.anchoredPosition = Vector2.zero;
+            rtA.sizeDelta = new Vector2(40f, 0f);
+        }
+
+        // Painel de texto translúcido, cantos redondos e borda amarela discreta
+        var fundoTexto = CriarUI("FundoTexto", painel.transform);
+        var imgFundoTexto = fundoTexto.AddComponent<Image>();
+        imgFundoTexto.color = new Color(0f, 0f, 0f, 0.55f);
+        imgFundoTexto.raycastTarget = false;
+        Arredondar(imgFundoTexto, spriteFundoPainel);
+        var rtFt = fundoTexto.GetComponent<RectTransform>();
+        rtFt.anchorMin = new Vector2(0.036f, 0.04f);
+        rtFt.anchorMax = new Vector2(0.52f, 0.96f);
+        rtFt.offsetMin = Vector2.zero;
+        rtFt.offsetMax = Vector2.zero;
+
+        var bordaTexto = CriarUI("Borda", fundoTexto.transform);
+        var imgBorda = bordaTexto.AddComponent<Image>();
+        imgBorda.color = new Color(Amarelo.r, Amarelo.g, Amarelo.b, 0.55f);
+        imgBorda.raycastTarget = false;
+        Arredondar(imgBorda, spriteBordaPainel);
+        Esticar(bordaTexto.GetComponent<RectTransform>());
 
         // Coluna de texto (esquerda)
         var conteudo = CriarUI("ConteudoAngola", painel.transform);
         var rtc = conteudo.GetComponent<RectTransform>();
-        rtc.anchorMin = new Vector2(0.04f, 0.06f);
-        rtc.anchorMax = new Vector2(0.50f, 0.94f);
+        rtc.anchorMin = new Vector2(0.058f, 0.085f);
+        rtc.anchorMax = new Vector2(0.495f, 0.915f);
         rtc.offsetMin = Vector2.zero;
         rtc.offsetMax = Vector2.zero;
 
-        titulo = CriarTexto(conteudo.transform, "Titulo", "Angola", 64, FontStyles.Bold, Color.white);
+        titulo = CriarTexto(conteudo.transform, "Titulo", "Angola", 64, FontStyles.Bold, Amarelo);
         var rtTitulo = titulo.rectTransform;
         rtTitulo.anchorMin = new Vector2(0f, 1f);
         rtTitulo.anchorMax = new Vector2(1f, 1f);
@@ -472,16 +521,16 @@ public class AngolaUI : MonoBehaviour
 
         var linha = CriarUI("Linha", conteudo.transform);
         var imgLinha = linha.AddComponent<Image>();
-        imgLinha.color = new Color(0.85f, 0.55f, 0.20f, 1f);
+        imgLinha.color = Amarelo;
         imgLinha.raycastTarget = false;
         var rtLinha = linha.GetComponent<RectTransform>();
         rtLinha.anchorMin = new Vector2(0f, 1f);
-        rtLinha.anchorMax = new Vector2(0f, 1f);
+        rtLinha.anchorMax = new Vector2(1f, 1f);
         rtLinha.pivot = new Vector2(0f, 1f);
         rtLinha.anchoredPosition = new Vector2(0f, -150f);
-        rtLinha.sizeDelta = new Vector2(140f, 6f);
+        rtLinha.sizeDelta = new Vector2(0f, 4f);
 
-        descricao = CriarTexto(conteudo.transform, "Descricao", "", 28, FontStyles.Normal, new Color(0.88f, 0.90f, 0.94f));
+        descricao = CriarTexto(conteudo.transform, "Descricao", "", 30, FontStyles.Normal, new Color(0.95f, 0.95f, 0.95f));
         var rtDesc = descricao.rectTransform;
         rtDesc.anchorMin = new Vector2(0f, 1f);
         rtDesc.anchorMax = new Vector2(1f, 1f);
@@ -491,7 +540,7 @@ public class AngolaUI : MonoBehaviour
         descricao.alignment = TextAlignmentOptions.TopLeft;
         descricao.lineSpacing = 8f;
 
-        dica = CriarTexto(conteudo.transform, "Dica", DicaPadrao, 24, FontStyles.Italic, new Color(0.62f, 0.68f, 0.78f));
+        dica = CriarTexto(conteudo.transform, "Dica", DicaPadrao, 24, FontStyles.Italic, new Color(0.80f, 0.80f, 0.80f));
         var rtDica = dica.rectTransform;
         rtDica.anchorMin = new Vector2(0f, 0f);
         rtDica.anchorMax = new Vector2(1f, 0f);
@@ -519,46 +568,80 @@ public class AngolaUI : MonoBehaviour
         rtAudio.anchoredPosition = new Vector2(270f, 20f);
         rtAudio.sizeDelta = new Vector2(70f, 70f);
         btnAudio.onClick.AddListener(AlternarAudio);
+        iconeAudioImg = UsarIcone(btnAudio, rotuloAudio, iconePausa);
 
-        Button btnFechar = CriarBotao(painel.transform, "BtnFecharAngola", "X", 30, out rotulo);
-        var rtFechar = btnFechar.GetComponent<RectTransform>();
-        rtFechar.anchorMin = new Vector2(1f, 1f);
-        rtFechar.anchorMax = new Vector2(1f, 1f);
-        rtFechar.pivot = new Vector2(1f, 1f);
-        rtFechar.anchoredPosition = new Vector2(-30f, -30f);
-        rtFechar.sizeDelta = new Vector2(70f, 70f);
-        btnFechar.onClick.AddListener(Fechar);
-
-        // Moldura + mapa (direita)
-        var moldura = CriarUI("MolduraMapa", painel.transform);
-        var imgMoldura = moldura.AddComponent<Image>();
-        imgMoldura.color = new Color(0.16f, 0.18f, 0.24f, 1f);
-        imgMoldura.raycastTarget = false;
-        var rtMoldura = moldura.GetComponent<RectTransform>();
-        rtMoldura.anchorMin = new Vector2(1f, 0.5f);
-        rtMoldura.anchorMax = new Vector2(1f, 0.5f);
-        rtMoldura.pivot = new Vector2(1f, 0.5f);
-        rtMoldura.anchoredPosition = new Vector2(-70f, 0f);
-        rtMoldura.sizeDelta = new Vector2(860f, 860f);
+        // Mapa (direita), sem fundo: só um halo de luz por trás
+        if (spriteBrilho != null)
+        {
+            var brilho = CriarUI("Brilho", painel.transform);
+            var imgBrilho = brilho.AddComponent<Image>();
+            imgBrilho.sprite = spriteBrilho;
+            imgBrilho.color = new Color(1f, 0.76f, 0.34f, 0.5f);
+            imgBrilho.raycastTarget = false;
+            var rtB = brilho.GetComponent<RectTransform>();
+            rtB.anchorMin = new Vector2(0.75f, 0.5f);
+            rtB.anchorMax = new Vector2(0.75f, 0.5f);
+            rtB.pivot = new Vector2(0.5f, 0.5f);
+            rtB.anchoredPosition = Vector2.zero;
+            rtB.sizeDelta = new Vector2(1100f, 1100f);
+        }
 
         var mapaObj = CriarUI("MapaView", painel.transform);
         mapaView = mapaObj.AddComponent<RawImage>();
         mapaView.texture = renderTexture;
         mapaView.raycastTarget = true;
         var rtMapa = mapaObj.GetComponent<RectTransform>();
-        rtMapa.anchorMin = new Vector2(1f, 0.5f);
-        rtMapa.anchorMax = new Vector2(1f, 0.5f);
-        rtMapa.pivot = new Vector2(1f, 0.5f);
-        rtMapa.anchoredPosition = new Vector2(-80f, 0f);
+        rtMapa.anchorMin = new Vector2(0.75f, 0.5f);
+        rtMapa.anchorMax = new Vector2(0.75f, 0.5f);
+        rtMapa.pivot = new Vector2(0.5f, 0.5f);
+        rtMapa.anchoredPosition = Vector2.zero;
         rtMapa.sizeDelta = new Vector2(840f, 840f);
 
         var clique = mapaObj.AddComponent<AngolaMapClick>();
         clique.cameraPreview = cameraPreview;
         clique.angolaUI = this;
 
+        // Botão fechar (por cima de tudo, canto superior direito)
+        Button btnFechar = CriarBotao(painel.transform, "BtnFecharAngola", "X", 30, out rotulo);
+        var rtFechar = btnFechar.GetComponent<RectTransform>();
+        rtFechar.anchorMin = new Vector2(1f, 1f);
+        rtFechar.anchorMax = new Vector2(1f, 1f);
+        rtFechar.pivot = new Vector2(1f, 1f);
+        rtFechar.anchoredPosition = new Vector2(-20f, -20f);
+        rtFechar.sizeDelta = new Vector2(70f, 70f);
+        btnFechar.onClick.AddListener(Fechar);
+        UsarIcone(btnFechar, rotulo, iconeFechar);
+
         CriarBarraNav();
 
         painel.SetActive(false);
+    }
+
+    // Cantos redondos (mesmo sprite dos painéis dos monumentos)
+    static void Arredondar(Image img, Sprite sprite)
+    {
+        if (sprite == null) return;
+        img.sprite = sprite;
+        img.type = Image.Type.Sliced;
+        img.pixelsPerUnitMultiplier = 0.75f;
+    }
+
+    // Troca o texto do botão por um ícone
+    Image UsarIcone(Button btn, TMP_Text rotulo, Sprite icone)
+    {
+        if (icone == null) return null;
+        if (rotulo != null) rotulo.gameObject.SetActive(false);
+        var go = CriarUI("Icone", btn.transform);
+        var img = go.AddComponent<Image>();
+        img.sprite = icone;
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.225f, 0.225f);
+        rt.anchorMax = new Vector2(0.775f, 0.775f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        return img;
     }
 
     void GarantirPalco()
@@ -574,7 +657,7 @@ public class AngolaUI : MonoBehaviour
         camObj.transform.localPosition = new Vector3(0f, 0f, -distanciaCamera);
         cameraPreview = camObj.AddComponent<Camera>();
         cameraPreview.clearFlags = CameraClearFlags.SolidColor;
-        cameraPreview.backgroundColor = new Color(0.04f, 0.05f, 0.08f, 1f);
+        cameraPreview.backgroundColor = new Color(0f, 0f, 0f, 0f);   // transparente: o mapa fica sem fundo
         cameraPreview.fieldOfView = campoVisao;
         cameraPreview.nearClipPlane = 0.1f;
         cameraPreview.farClipPlane = 100f;
@@ -607,7 +690,8 @@ public class AngolaUI : MonoBehaviour
 
         barraNav = CriarUI("BarraNavegacaoProvincia", MonumentUI.Instance.painel.transform);
         var img = barraNav.AddComponent<Image>();
-        img.color = new Color(0.10f, 0.12f, 0.17f, 0.92f);
+        img.color = new Color(0.04f, 0.04f, 0.04f, 0.9f);
+        Arredondar(img, spriteFundoPainel);
         img.raycastTarget = true;
         var rt = barraNav.GetComponent<RectTransform>();
         rt.anchorMin = new Vector2(1f, 1f);
@@ -662,7 +746,8 @@ public class AngolaUI : MonoBehaviour
     {
         var go = CriarUI(nome, pai);
         var img = go.AddComponent<Image>();
-        img.color = new Color(0.16f, 0.18f, 0.24f, 1f);
+        img.color = FundoBotao;
+        Arredondar(img, spriteFundoPainel);
 
         var btn = go.AddComponent<Button>();
         btn.targetGraphic = img;
