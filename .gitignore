@@ -80,3 +80,7 @@ crashlytics-build.properties
 /.utmp/
 /[Aa]ssets/_Recovery/0 (1).unity
 /[Aa]ssets/_Recovery/0 (1).unity.meta
+
+# Relatorios de testes de performance (gerados automaticamente)
+/Assets/Resources/PerformanceTestRun*.json
+/Assets/Resources/PerformanceTestRun*.json.meta
